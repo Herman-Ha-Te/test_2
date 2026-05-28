@@ -1,0 +1,165 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Bubble chart: each state's total accessible capacity vs current volume, sized by capacity, coloured by percent full. Custom encoding combining three quantitative channels.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "data": {
+    "url": "data/processed/state_capacity.json"
+  },
+  "width": "container",
+  "height": 320,
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "opacity": 0.92
+      },
+      "encoding": {
+        "x": {
+          "field": "capacity_gl",
+          "type": "quantitative",
+          "title": "Total accessible capacity (gigalitres)",
+          "scale": {
+            "type": "log",
+            "domain": [
+              100,
+              30000
+            ]
+          },
+          "axis": {
+            "format": ",.0f",
+            "grid": false,
+            "domain": true,
+            "domainColor": "#E7E5E4"
+          }
+        },
+        "y": {
+          "field": "percent_full",
+          "type": "quantitative",
+          "title": "Storage percentage full",
+          "scale": {
+            "domain": [
+              40,
+              100
+            ]
+          },
+          "axis": {
+            "grid": true,
+            "gridColor": "#F5F5F4",
+            "domain": false
+          }
+        },
+        "size": {
+          "field": "volume_gl",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "domain": [
+              100,
+              16000
+            ],
+            "range": [
+              150,
+              5500
+            ]
+          },
+          "legend": {
+            "title": "Current volume (gigalitres)",
+            "labelFont": "Inter",
+            "titleFont": "Inter",
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "orient": "right",
+            "values": [
+              1000,
+              2000,
+              6000,
+              12000
+            ],
+            "format": ",.0f",
+            "symbolFillColor": "#0E7490",
+            "symbolStrokeColor": "#FFFFFF"
+          }
+        },
+        "color": {
+          "field": "percent_full",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              "#B45309",
+              "#FED7AA",
+              "#A5F3FC",
+              "#0E7490"
+            ],
+            "domain": [
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "capacity_gl",
+            "title": "Capacity (gigalitres)",
+            "format": ",.0f"
+          },
+          {
+            "field": "volume_gl",
+            "title": "Current volume (gigalitres)",
+            "format": ",.0f"
+          },
+          {
+            "field": "percent_full",
+            "title": "Storage percentage full",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "font": "Inter",
+        "color": "#1C1917"
+      },
+      "encoding": {
+        "x": {
+          "field": "capacity_gl",
+          "type": "quantitative",
+          "scale": {
+            "type": "log"
+          }
+        },
+        "y": {
+          "field": "percent_full",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "state_code"
+        }
+      }
+    }
+  ]
+}

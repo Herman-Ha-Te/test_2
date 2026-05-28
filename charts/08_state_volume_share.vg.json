@@ -1,0 +1,105 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Horizontal 100-percent stacked bar. Each segment is one state's share of Australia's total water storage. Northern Territory and Australian Capital Territory are filtered out because their bars are too small to read; the legend therefore only lists states that actually appear on the chart. The text labels use a window transform to land exactly at each segment's centre.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "data": {
+    "url": "data/processed/state_current.json"
+  },
+  "transform": [
+    {"filter": "datum.state != 'Northern Territory' && datum.state != 'Australian Capital Territory'"},
+    {
+      "joinaggregate": [
+        {"op": "sum", "field": "current_volume_ml", "as": "total_volume"}
+      ]
+    },
+    {"calculate": "datum.current_volume_ml / datum.total_volume * 100", "as": "share_percent"},
+    {"calculate": "round(datum.share_percent * 10) / 10", "as": "share_rounded"},
+    {
+      "window": [
+        {"op": "sum", "field": "share_percent", "as": "cumulative"}
+      ],
+      "frame": [null, 0],
+      "sort": [{"field": "current_volume_ml", "order": "descending"}]
+    },
+    {"calculate": "datum.cumulative - datum.share_percent / 2", "as": "center_x"}
+  ],
+  "width": "container",
+  "height": 120,
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2,
+        "cornerRadius": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "share_percent",
+          "type": "quantitative",
+          "stack": "zero",
+          "title": "Share of Australia's total stored water (percent)",
+          "axis": {"format": ".0f"}
+        },
+        "order": {
+          "field": "current_volume_ml",
+          "type": "quantitative",
+          "sort": "descending"
+        },
+        "color": {
+          "field": "state_code",
+          "type": "nominal",
+          "scale": {
+            "domain": ["TAS", "WA", "NSW", "QLD", "VIC", "SA"],
+            "range": ["#0E7490", "#0891B2", "#B45309", "#D97706", "#FB923C", "#155E75"]
+          },
+          "legend": {
+            "title": "State or territory",
+            "labelFont": "Inter",
+            "titleFont": "Inter",
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "orient": "bottom",
+            "columns": 6
+          }
+        },
+        "tooltip": [
+          {"field": "state", "title": "State or territory"},
+          {"field": "current_volume_ml", "title": "Current volume (megalitres)", "format": ",.0f"},
+          {"field": "share_rounded", "title": "Share of national volume (percent)", "format": ".1f"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"filter": "datum.share_percent >= 3"}
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 14,
+        "fontWeight": 700,
+        "font": "Inter",
+        "color": "#FFFFFF",
+        "align": "center",
+        "baseline": "middle"
+      },
+      "encoding": {
+        "x": {
+          "field": "center_x",
+          "type": "quantitative"
+        },
+        "text": {"field": "state_code"}
+      }
+    }
+  ]
+}

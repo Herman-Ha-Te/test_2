@@ -1,0 +1,130 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Lollipop-style horizontal bar ranking the ten driest years in Australian rainfall history (1900-2025). Combines bar mark with a labelled point and a percentage callout.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "data": {
+    "url": "data/processed/rainfall_driest_years.json"
+  },
+  "transform": [
+    {
+      "calculate": "datum.year >= 1997 ? 'Recent drought era (1997 to today)' : 'Historical (pre-1997)'",
+      "as": "era"
+    },
+    {
+      "calculate": "datum.year + ' (' + format(datum.anomaly_percent, '+.0f') + '%)'",
+      "as": "year_label"
+    }
+  ],
+  "width": "container",
+  "height": 360,
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 4,
+        "stroke": null
+      },
+      "encoding": {
+        "x": {
+          "field": "rainfall_mm",
+          "type": "quantitative",
+          "title": "Annual rainfall (millimetres)",
+          "axis": {
+            "grid": true,
+            "gridColor": "#F5F5F4",
+            "domain": false
+          }
+        },
+        "y": {
+          "field": "year",
+          "type": "ordinal",
+          "sort": {
+            "field": "rainfall_mm",
+            "order": "ascending"
+          },
+          "title": null,
+          "axis": {
+            "labelFontSize": 13,
+            "labelFontWeight": 600,
+            "labelFont": "Inter"
+          }
+        },
+        "color": {
+          "field": "era",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Recent drought era (1997 to today)",
+              "Historical (pre-1997)"
+            ],
+            "range": [
+              "#B45309",
+              "#F59E0B"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "labelFont": "Inter",
+            "labelFontSize": 11,
+            "orient": "bottom"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "rainfall_mm",
+            "title": "Annual rainfall (millimetres)",
+            "format": ".1f"
+          },
+          {
+            "field": "anomaly_percent",
+            "title": "Difference from long-term average (percent)",
+            "format": "+.1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "font": "Inter",
+        "color": "#1C1917"
+      },
+      "encoding": {
+        "x": {
+          "field": "rainfall_mm",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "year",
+          "type": "ordinal",
+          "sort": {
+            "field": "rainfall_mm",
+            "order": "ascending"
+          }
+        },
+        "text": {
+          "field": "anomaly_percent",
+          "format": "+.0f"
+        }
+      }
+    }
+  ]
+}

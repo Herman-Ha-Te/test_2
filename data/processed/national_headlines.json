@@ -1,0 +1,15 @@
+{
+  "date_reported": "2026-05-16",
+  "total_current_volume_ml": 51639270.0,
+  "total_accessible_capacity_ml": 80524080.0,
+  "national_percent_full": 64.1,
+  "number_of_states": 8,
+  "lowest_state": "New South Wales",
+  "lowest_state_percent": 47.3,
+  "highest_state": "Northern Territory",
+  "highest_state_percent": 98.0,
+  "biggest_drop_state": "Victoria",
+  "biggest_drop_points": -10.0,
+  "biggest_rise_state": "Tasmania",
+  "biggest_rise_points": 6.8
+}

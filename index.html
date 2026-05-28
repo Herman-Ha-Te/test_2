@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Drought Shapes Australia's Water Storage · FIT2179 DV2</title>
+<meta name="description" content="A data visualisation of Australian water storage, drought and recovery — built with Vega-Lite for FIT2179 Data Visualisation at Monash University.">
+<meta name="author" content="Herman (Er-Te Ha)">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
+</head>
+<body>
+
+<!-- =============== HERO =============== -->
+<header class="hero">
+  <div class="container">
+    <p class="kicker">FIT2179 Data Visualisation 2 · 2026</p>
+    <h1>How drought shapes Australia's water</h1>
+    <p class="lede">
+      For 126 years, Australia's rainfall has swung between flood and drought. In 2019, the country had its driest year on record — about forty percent below the long-term average. Today, in May 2026, Victoria's reservoirs sit at 48 percent full while the Northern Territory is almost overflowing. This is the geography of drought, told from the data.
+    </p>
+    <p class="byline">By Herman (Er-Te Ha) · Data from the Bureau of Meteorology · 16 May 2026</p>
+
+    <div class="kpi-row" id="kpi-row">
+      <div class="kpi kpi--amber">
+        <div class="kpi-label">National storage today</div>
+        <div class="kpi-value" id="kpi-national">—<span class="kpi-unit"> percent</span></div>
+        <div class="kpi-sub">Average across all eight states and territories</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Biggest fall in twelve months</div>
+        <div class="kpi-value" id="kpi-drop">—<span class="kpi-unit"> percentage points</span></div>
+        <div class="kpi-sub" id="kpi-drop-state">—</div>
+      </div>
+      <div class="kpi kpi--water">
+        <div class="kpi-label">Biggest recovery in twelve months</div>
+        <div class="kpi-value" id="kpi-rise">—<span class="kpi-unit"> percentage points</span></div>
+        <div class="kpi-sub" id="kpi-rise-state">—</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- =============== ACT 1: THE DROUGHT CONTEXT =============== -->
+<section class="act" id="act-1">
+  <div class="container">
+    <header class="act-header">
+      <p class="kicker">Act One · The drought context</p>
+      <div class="act-intro">
+        <div>
+          <h2>Why this story is about drought, not just water</h2>
+          <p>
+            Australian water storage rises and falls with the rain. To understand why some states sit at half-full today, look first at 126 years of rainfall. The country has lived through two major drought eras since 2000: the Millennium Drought from 1997 to 2010, and the recent Big Dry from 2017 to 2020. Both are visible in the long record.
+          </p>
+        </div>
+        <div>
+          <p>
+            Rainfall is the upstream cause of every change in storage. When the rain stays away for years at a time, the water bank empties faster than dams can refill. The long-term record shows that Australia has not been unlucky lately so much as living through two of its driest stretches on record — and the second one ended only a few years ago.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>1 · 126 years of Australian rainfall, and where the droughts hide</h3>
+              <p class="chart-sub">Annual rainfall in millimetres, 1900 to 2025. Bars below the long-term average of 460 millimetres are tan; bars above are teal. The black line is a nine-year rolling average that smooths the noise.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> The tan bands mark the Millennium Drought and the Big Dry. The black smoothing line dips visibly during both eras, showing rainfall stayed below average for many years in a row.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-01"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>2 · The ten driest years in 126 years of records</h3>
+              <p class="chart-sub">Annual rainfall in millimetres, sorted from driest. The recent 2019 reading is the lowest ever recorded. Darker bars are post-1997 drought years.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Five of Australia's ten driest years in 126 years happened after 1997. The driest of all — 2019 — sat about forty percent below the long-term average. Storage levels could not stay full through that.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-02"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="bridge">If that is what the rain has done, what has it left behind in the country's reservoirs today?</p>
+  </div>
+</section>
+
+<!-- =============== ACT 2: TODAY'S MAP =============== -->
+<section class="act" id="act-2">
+  <div class="container">
+    <header class="act-header">
+      <p class="kicker">Act Two · Today's water, mapped</p>
+      <div class="act-intro">
+        <div>
+          <h2>One country, eight very different water stories</h2>
+          <p>
+            Australia stores its drinking, farming and hydroelectric water in reservoirs spread across eight states and territories. On 16 May 2026 the country holds about 51,600 gigalitres — but how full each region sits depends on local rainfall, climate and where the last drought hit hardest.
+          </p>
+        </div>
+        <div>
+          <p>
+            The map below puts every state on the same colour scale. Where the colour fades to tan, storage is low. Where it deepens to teal, the reservoirs are still close to full. The contrast between the north and the south is sharp enough that the same country can hold a flood at one end and a shortage at the other on the same week of the same year.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>3 · How full is each state's water right now?</h3>
+              <p class="chart-sub">Storage volume as a percentage of accessible capacity, 16 May 2026. Lighter tan means drier; deeper teal means closer to full.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Northern and Western Australia look almost full, while Victoria and New South Wales — the two most populous states — are barely half full.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-03"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>4 · Ranking every state by how full its water sits today</h3>
+              <p class="chart-sub">States below the national average of 64.1 percent are coloured tan to flag concern. A lollipop chart combines a rule plus point to replace a plain bar.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Three states sit below the national average of 64.1 percent. New South Wales is the lowest at 47.3 percent.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-04"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="bridge">If geography tells us where Australia's water sits, what about how it changed in just one year?</p>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>5 · Which states gained or lost water in the past year?</h3>
+              <p class="chart-sub">Change in storage percentage full between May 2025 and May 2026. Bars to the right are recovering; bars to the left are drying.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Victoria lost ten percentage points of storage in twelve months. Tasmania gained almost seven.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-05"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>6 · From a year ago to today, who climbed and who fell</h3>
+              <p class="chart-sub">A slope chart shows the change between two snapshots without any axis clutter. Each line is one state.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Five states fell; three rose. The lines that drop steepest are also the states with the largest populations.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-06"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== ACT 3: CAPACITY AND COMPOSITION =============== -->
+<section class="act" id="act-3">
+  <div class="container">
+    <header class="act-header">
+      <p class="kicker">Act Three · Capacity and composition</p>
+      <div class="act-intro">
+        <div>
+          <h2>Big tanks do not always mean safe supply</h2>
+          <p>
+            Capacity is the size of the bucket; volume is what is inside. Some states are blessed with enormous reservoirs but only half-fill them. Others have small reservoirs that nearly overflow. Both shape how vulnerable a state is when the next dry year arrives.
+          </p>
+        </div>
+        <div>
+          <p>
+            Three different idioms make this point side by side: a bubble chart compares capacity directly against percent full, a paired-bar chart reveals the empty room each state is carrying, and a single composition bar shows which state actually holds the bulk of Australia's stored water. Together they answer the same question — who is most exposed if the next drought arrives early — from three different angles.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>7 · Big tanks, small problems? Capacity does not equal safety</h3>
+              <p class="chart-sub">Each bubble is a state. Width across the screen shows total reservoir capacity on a logarithmic scale; the colour shows how much of that capacity is actually full today.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> New South Wales has the largest reservoirs in the country yet sits the emptiest. That combination — big capacity, low fill — is the most exposed position.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-07"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>8 · The gap between what each state can hold and what it holds today</h3>
+              <p class="chart-sub">The full bar is accessible capacity in tan. The filled portion in teal is the current volume. The empty space is the room a drought has carved out.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> The tan portion of each bar is the room that drought has carved out. New South Wales and Victoria show the widest gaps.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-08"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="bridge">So who actually holds Australia's water — and what does the recent trend look like?</p>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>9 · Where Australia's stored water actually sits</h3>
+              <p class="chart-sub">A single 100-percent stacked bar. Each segment is one state's share of the country's total current reservoir volume. Tasmania and Western Australia together hold almost half of it.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Tasmania holds more than a quarter of the country's stored water alone. Combined with Western Australia, the two southern and western corners hold close to half.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-09"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== ACT 4: THE LAST TWELVE MONTHS =============== -->
+<section class="act" id="act-4">
+  <div class="container">
+    <header class="act-header">
+      <p class="kicker">Act Four · The last twelve months</p>
+      <div class="act-intro">
+        <div>
+          <h2>Two states recovered. Two states kept falling.</h2>
+          <p>
+            Looking at five snapshots from the past year reveals the trajectory each state is on. Tasmania pulled out of drought after a wet summer. Victoria's storages, which started the year at 58 percent, lost ten points anyway. These short-term moves are what local water authorities watch every week.
+          </p>
+        </div>
+        <div>
+          <p>
+            Short-term moves can disguise the longer trend. A few months of decent rain can pull a state back from drought, but the underlying climate picture in the long record is what decides whether the recovery sticks. Watching the trajectory matters more than reading any single snapshot.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>10 · The last twelve months told two very different stories</h3>
+              <p class="chart-sub">Storage percentage full at five recent snapshots, by state and territory. Tasmania pulled out of drought; Victoria kept falling.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Most states moved only slightly. Tasmania's climb from 56.5 to 63.3 percent stands out against Victoria's near-vertical drop.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-10"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== ACT 5: SCOREBOARD AND TAKEAWAY =============== -->
+<section class="act" id="act-5">
+  <div class="container">
+    <header class="act-header">
+      <p class="kicker">Act Five · The scoreboard</p>
+      <div class="act-intro">
+        <div>
+          <h2>Every state, in a single glance</h2>
+          <p>
+            The map and the long-form charts each tell part of the story. The closing scoreboard pulls every state into one frame: the headline number is today's storage percentage, the small line is the past year's path.
+          </p>
+        </div>
+        <div>
+          <p>
+            Each glyph packs three pieces of information into a small space: the state code at the top, the percentage today sitting inside the filled area, and the shape of the past twelve months drawn as a sparkline. Sorted from driest to fullest, the eye picks out the states in trouble first — which is the order water authorities watch them in.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="col-12">
+        <div class="chart-block">
+          <div class="chart-header">
+            <div>
+              <h3>11 · The final scoreboard: each state at a glance</h3>
+              <p class="chart-sub">Eight mini panels show the recent twelve-month path for each state. The big number is today's percentage, sitting inside the filled area; the small line is the trajectory.</p>
+            </div>
+            <p class="chart-insight">
+              <strong>Insight:</strong> Sorted by the lowest point, the scoreboard shows the two states most at risk first. The shape of each small line is the story of that state's last year.
+            </p>
+          </div>
+          <div class="chart-host" id="chart-11"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Takeaway block ===== -->
+    <div class="grid" style="margin-top: 48px;">
+      <div class="col-12">
+        <div class="chart-block" style="background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%); border-left: 4px solid #B45309;">
+          <h3 style="font-size: 26px; margin-bottom: 12px;">What this story tells us</h3>
+          <p style="max-width: 70ch;">
+            Australia does not have one water story — it has eight. Some states are slipping into drought conditions while others, only a few hundred kilometres away, sit close to full. Average percentages flatten this picture and hide who is actually at risk. The most useful single number is not a national average but the trajectory of the lowest state, because that is where the next water restriction will land first.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Metadata / sources card ===== -->
+    <div class="meta-card">
+      <h3>About this visualisation</h3>
+      <dl class="meta-grid">
+        <div>
+          <dt>Author</dt>
+          <dd>Herman (Er-Te Ha) — Student ID 36452998</dd>
+          <dt>Unit</dt>
+          <dd>FIT2179 Data Visualisation, Monash University, Semester 1 2026</dd>
+          <dt>Date published</dt>
+          <dd>16 May 2026</dd>
+          <dt>Audience</dt>
+          <dd>General Australian readers, no statistics background required</dd>
+        </div>
+        <div>
+          <dt>Primary data source</dt>
+          <dd>
+            <a href="https://www.bom.gov.au/water/dashboards/" target="_blank" rel="noopener">
+              Bureau of Meteorology — Water Information Dashboard
+            </a> (state-level storage volume, capacity and percentage full; short-term history)
+          </dd>
+          <dt>Secondary data source</dt>
+          <dd>
+            <a href="https://www.bom.gov.au/climate/change/" target="_blank" rel="noopener">
+              Bureau of Meteorology — Climate Change Tracker
+            </a> (annual rainfall, Australia-wide, 1900 to 2025)
+          </dd>
+          <dt>Tools</dt>
+          <dd>Vega-Lite, HTML, CSS, hand-coded JavaScript. Fonts: Fraunces, Inter (Google Fonts).</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <div class="container">
+    <p>© 2026 Herman (Er-Te Ha) · FIT2179 Data Visualisation, Monash University.
+       <a href="https://github.com/" target="_blank" rel="noopener">Source code on GitHub</a> · All JSON chart specifications and CSV data files are publicly accessible in the same repository.</p>
+  </div>
+</footer>
+
+<script>
+fetch("data/processed/national_headlines.json")
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById("kpi-national").innerHTML =
+      d.national_percent_full + '<span class="kpi-unit"> percent</span>';
+    document.getElementById("kpi-drop").innerHTML =
+      d.biggest_drop_points + '<span class="kpi-unit"> percentage points</span>';
+    document.getElementById("kpi-drop-state").textContent =
+      d.biggest_drop_state + " (year-on-year)";
+    document.getElementById("kpi-rise").innerHTML =
+      "+" + d.biggest_rise_points + '<span class="kpi-unit"> percentage points</span>';
+    document.getElementById("kpi-rise-state").textContent =
+      d.biggest_rise_state + " (year-on-year)";
+  });
+</script>
+
+<script src="js/embed.js"></script>
+
+</body>
+</html>

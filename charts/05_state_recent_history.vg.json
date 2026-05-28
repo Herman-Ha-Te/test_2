@@ -1,0 +1,183 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Multi-state line chart showing storage percentage full at five recent time points (one year ago to today). Custom-built with relative-time x-axis using day offsets.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "data": {
+    "url": "data/processed/state_history.json"
+  },
+  "width": "container",
+  "height": 360,
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "point": {
+          "size": 60,
+          "filled": true,
+          "stroke": "white",
+          "strokeWidth": 1.5
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "day_offset",
+          "type": "quantitative",
+          "title": "Days before today",
+          "scale": {
+            "domain": [
+              -380,
+              30
+            ]
+          },
+          "axis": {
+            "values": [
+              -365,
+              -30,
+              -7,
+              -1,
+              0
+            ],
+            "labelExpr": "datum.value == 0 ? 'Today' : datum.value == -1 ? 'Yesterday' : datum.value == -7 ? '1 week ago' : datum.value == -30 ? '1 month ago' : '1 year ago'",
+            "labelFontSize": 12,
+            "domain": false,
+            "ticks": false,
+            "labelPadding": 8
+          }
+        },
+        "y": {
+          "field": "percent_full",
+          "type": "quantitative",
+          "title": "Storage percentage full",
+          "scale": {
+            "domain": [
+              40,
+              105
+            ]
+          },
+          "axis": {
+            "grid": true,
+            "gridColor": "#F5F5F4",
+            "domain": false
+          }
+        },
+        "color": {
+          "field": "state_code",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "VIC",
+              "NSW",
+              "TAS",
+              "QLD",
+              "ACT",
+              "SA",
+              "WA",
+              "NT"
+            ],
+            "range": [
+              "#B45309",
+              "#D97706",
+              "#0E7490",
+              "#0891B2",
+              "#6B7280",
+              "#155E75",
+              "#164E63",
+              "#1E3A8A"
+            ]
+          },
+          "legend": {
+            "title": "State or territory",
+            "labelFont": "Inter",
+            "titleFont": "Inter",
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "orient": "bottom",
+            "symbolType": "stroke",
+            "columns": 8
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "period_label",
+            "title": "Period"
+          },
+          {
+            "field": "percent_full",
+            "title": "Storage percentage full",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.day_offset == 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "font": "Inter"
+      },
+      "encoding": {
+        "x": {
+          "field": "day_offset",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "percent_full",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "state_code"
+        },
+        "color": {
+          "field": "state_code",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "VIC",
+              "NSW",
+              "TAS",
+              "QLD",
+              "ACT",
+              "SA",
+              "WA",
+              "NT"
+            ],
+            "range": [
+              "#B45309",
+              "#D97706",
+              "#0E7490",
+              "#0891B2",
+              "#6B7280",
+              "#155E75",
+              "#164E63",
+              "#1E3A8A"
+            ]
+          },
+          "legend": null
+        }
+      }
+    }
+  ]
+}

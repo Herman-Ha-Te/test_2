@@ -1,0 +1,66 @@
+[
+  {
+    "state": "Western Australia",
+    "state_code": "WA",
+    "current_volume_ml": 10836237.0,
+    "accessible_capacity_ml": 11473272.0,
+    "current_percent_full": 94.4,
+    "date_reported": "2026-05-16"
+  },
+  {
+    "state": "South Australia",
+    "state_code": "SA",
+    "current_volume_ml": 2005420.0,
+    "accessible_capacity_ml": 2252391.0,
+    "current_percent_full": 89.0,
+    "date_reported": "2026-05-16"
+  },
+  {
+    "state": "Queensland",
+    "state_code": "QLD",
+    "current_volume_ml": 8224927.0,
+    "accessible_capacity_ml": 10398021.0,
+    "current_percent_full": 79.1,
+    "date_reported": "2026-05-16"
+  },
+  {
+    "state": "Victoria",
+    "state_code": "VIC",
+    "current_volume_ml": 6084498.0,
+    "accessible_capacity_ml": 12570468.0,
+    "current_percent_full": 48.4,
+    "date_reported": "2026-05-16"
+  },
+  {
+    "state": "New South Wales",
+    "state_code": "NSW",
+    "current_volume_ml": 10007069.0,
+    "accessible_capacity_ml": 21161950.0,
+    "current_percent_full": 47.3,
+    "date_reported": "2026-05-16"
+  },
+  {
+    "state": "Australian Capital Territory",
+    "state_code": "ACT",
+    "current_volume_ml": 127094.0,
+    "accessible_capacity_ml": 158430.0,
+    "current_percent_full": 80.2,
+    "date_reported": "2026-05-16"
+  },
+  {
+    "state": "Tasmania",
+    "state_code": "TAS",
+    "current_volume_ml": 14070622.0,
+    "accessible_capacity_ml": 22220231.0,
+    "current_percent_full": 63.3,
+    "date_reported": "2026-05-16"
+  },
+  {
+    "state": "Northern Territory",
+    "state_code": "NT",
+    "current_volume_ml": 283403.0,
+    "accessible_capacity_ml": 289317.0,
+    "current_percent_full": 98.0,
+    "date_reported": "2026-05-16"
+  }
+]

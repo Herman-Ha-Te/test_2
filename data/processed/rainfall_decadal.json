@@ -1,0 +1,93 @@
+[
+  {
+    "decade_start": 1900,
+    "decade_label": "1900s",
+    "average_rainfall_mm": 431.2,
+    "anomaly_mm": -29.38,
+    "anomaly_percent": -6.4
+  },
+  {
+    "decade_start": 1910,
+    "decade_label": "1910s",
+    "average_rainfall_mm": 451.5,
+    "anomaly_mm": -9.09,
+    "anomaly_percent": -2.0
+  },
+  {
+    "decade_start": 1920,
+    "decade_label": "1920s",
+    "average_rainfall_mm": 429.3,
+    "anomaly_mm": -31.19,
+    "anomaly_percent": -6.8
+  },
+  {
+    "decade_start": 1930,
+    "decade_label": "1930s",
+    "average_rainfall_mm": 419.2,
+    "anomaly_mm": -41.32,
+    "anomaly_percent": -9.0
+  },
+  {
+    "decade_start": 1940,
+    "decade_label": "1940s",
+    "average_rainfall_mm": 435.6,
+    "anomaly_mm": -24.9,
+    "anomaly_percent": -5.4
+  },
+  {
+    "decade_start": 1950,
+    "decade_label": "1950s",
+    "average_rainfall_mm": 466.4,
+    "anomaly_mm": 5.81,
+    "anomaly_percent": 1.3
+  },
+  {
+    "decade_start": 1960,
+    "decade_label": "1960s",
+    "average_rainfall_mm": 426.0,
+    "anomaly_mm": -34.54,
+    "anomaly_percent": -7.5
+  },
+  {
+    "decade_start": 1970,
+    "decade_label": "1970s",
+    "average_rainfall_mm": 518.6,
+    "anomaly_mm": 58.11,
+    "anomaly_percent": 12.6
+  },
+  {
+    "decade_start": 1980,
+    "decade_label": "1980s",
+    "average_rainfall_mm": 458.0,
+    "anomaly_mm": -2.56,
+    "anomaly_percent": -0.6
+  },
+  {
+    "decade_start": 1990,
+    "decade_label": "1990s",
+    "average_rainfall_mm": 477.1,
+    "anomaly_mm": 16.53,
+    "anomaly_percent": 3.6
+  },
+  {
+    "decade_start": 2000,
+    "decade_label": "2000s",
+    "average_rainfall_mm": 484.4,
+    "anomaly_mm": 23.81,
+    "anomaly_percent": 5.2
+  },
+  {
+    "decade_start": 2010,
+    "decade_label": "2010s",
+    "average_rainfall_mm": 489.3,
+    "anomaly_mm": 28.77,
+    "anomaly_percent": 6.2
+  },
+  {
+    "decade_start": 2020,
+    "decade_label": "2020s",
+    "average_rainfall_mm": 527.1,
+    "anomaly_mm": 66.58,
+    "anomaly_percent": 14.5
+  }
+]

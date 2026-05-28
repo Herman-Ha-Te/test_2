@@ -1,0 +1,126 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Radial bar chart: storage percentage full encoded as outer radius for each state. Combines polar coordinates with bar marks to create a visually distinctive custom idiom.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter"
+  },
+  "data": {
+    "url": "data/processed/state_current.json"
+  },
+  "width": "container",
+  "height": 420,
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 30,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "theta": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "current_percent_full",
+            "order": "descending"
+          }
+        },
+        "radius": {
+          "field": "current_percent_full",
+          "type": "quantitative",
+          "scale": {
+            "type": "linear",
+            "range": [
+              40,
+              170
+            ],
+            "domain": [
+              0,
+              100
+            ]
+          }
+        },
+        "color": {
+          "field": "current_percent_full",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              "#B45309",
+              "#FED7AA",
+              "#A5F3FC",
+              "#0E7490"
+            ],
+            "domain": [
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "legend": {
+            "title": "Storage percentage full",
+            "labelFont": "Inter",
+            "titleFont": "Inter",
+            "labelFontSize": 11,
+            "titleFontSize": 12,
+            "orient": "right"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "current_percent_full",
+            "title": "Storage percentage full",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "radiusOffset": 24,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "font": "Inter",
+        "color": "#1C1917"
+      },
+      "encoding": {
+        "theta": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "current_percent_full",
+            "order": "descending"
+          }
+        },
+        "radius": {
+          "field": "current_percent_full",
+          "type": "quantitative",
+          "scale": {
+            "type": "linear",
+            "range": [
+              40,
+              170
+            ],
+            "domain": [
+              0,
+              100
+            ]
+          }
+        },
+        "text": {
+          "field": "state_code"
+        }
+      }
+    }
+  ]
+}

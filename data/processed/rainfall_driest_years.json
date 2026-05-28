@@ -1,0 +1,82 @@
+[
+  {
+    "year": 2019,
+    "rainfall_mm": 275.71,
+    "anomaly_mm": -184.83,
+    "anomaly_percent": -40.1,
+    "rolling_mean_mm": 466.83,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1902,
+    "rainfall_mm": 319.52,
+    "anomaly_mm": -141.02,
+    "anomaly_percent": -30.6,
+    "rolling_mean_mm": 421.43,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1905,
+    "rainfall_mm": 332.52,
+    "anomaly_mm": -128.02,
+    "anomaly_percent": -27.8,
+    "rolling_mean_mm": 437.29,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 2002,
+    "rainfall_mm": 332.54,
+    "anomaly_mm": -128.0,
+    "anomaly_percent": -27.8,
+    "rolling_mean_mm": 505.71,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1961,
+    "rainfall_mm": 336.14,
+    "anomaly_mm": -124.4,
+    "anomaly_percent": -27.0,
+    "rolling_mean_mm": 411.1,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1994,
+    "rainfall_mm": 338.68,
+    "anomaly_mm": -121.86,
+    "anomaly_percent": -26.5,
+    "rolling_mean_mm": 465.77,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1965,
+    "rainfall_mm": 345.72,
+    "anomaly_mm": -114.82,
+    "anomaly_percent": -24.9,
+    "rolling_mean_mm": 422.4,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1935,
+    "rainfall_mm": 349.7,
+    "anomaly_mm": -110.84,
+    "anomaly_percent": -24.1,
+    "rolling_mean_mm": 411.25,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1928,
+    "rainfall_mm": 360.39,
+    "anomaly_mm": -100.15,
+    "anomaly_percent": -21.7,
+    "rolling_mean_mm": 412.66,
+    "wetness": "Dry year"
+  },
+  {
+    "year": 1972,
+    "rainfall_mm": 362.26,
+    "anomaly_mm": -98.28,
+    "anomaly_percent": -21.3,
+    "rolling_mean_mm": 522.53,
+    "wetness": "Dry year"
+  }
+]

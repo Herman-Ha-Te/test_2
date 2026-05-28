@@ -1,0 +1,347 @@
+/* ============================================================
+   DV2 — How Drought Shapes Australia's Water Storage
+   Author: Herman (Er-Te Ha) · FIT2179 S1 2026
+   Design system locked against DV1 tutor feedback:
+   - No red+green; custom palette (no defaults)
+   - Editorial typography (Fraunces + Inter)
+   - 12-col grid with consistent gutters
+   - Annotations + bridge text built into layout
+   ============================================================ */
+
+/* ---- Reset & root variables ---- */
+:root {
+  /* Palette — tan (dry) → teal (water), no red+green */
+  --c-paper:     #FAFAF9;
+  --c-ink:       #1C1917;
+  --c-ink-mute:  #57534E;
+  --c-line:      #E7E5E4;
+  --c-dry:       #B45309;  /* drought / deficit */
+  --c-dry-soft:  #FED7AA;  /* drought light */
+  --c-water:     #0E7490;  /* water / abundance */
+  --c-water-soft:#A5F3FC;  /* water light */
+  --c-highlight: #F59E0B;  /* hero stat amber */
+  --c-card:      #FFFFFF;
+
+  /* Typography */
+  --f-display: "Fraunces", "Georgia", serif;
+  --f-body:    "Inter", -apple-system, "Segoe UI", sans-serif;
+
+  /* Spacing — 8px rhythm */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 48px;
+  --s-6: 64px;
+  --s-7: 96px;
+
+  /* Layout */
+  --max-content: 1200px;
+  --gutter: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Container ---- */
+.container {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding: 0 var(--s-3);
+}
+
+/* ---- 12-column grid ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--s-3);
+}
+
+.col-12 { grid-column: span 12; }
+.col-6  { grid-column: span 6; }
+.col-4  { grid-column: span 4; }
+.col-8  { grid-column: span 8; }
+
+/* ---- Typography ---- */
+h1, h2, h3, h4 {
+  font-family: var(--f-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  margin-bottom: var(--s-2);
+}
+
+h3 {
+  font-size: 22px;
+  margin-bottom: var(--s-1);
+  color: var(--c-ink);
+}
+
+p { max-width: 65ch; }
+
+.lede {
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--c-ink-mute);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ---- Eyebrow / kicker labels ---- */
+.kicker {
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-dry);
+  margin-bottom: var(--s-1);
+}
+
+/* ---- Hero ---- */
+.hero {
+  padding: var(--s-7) 0 var(--s-5);
+  background: linear-gradient(180deg, #FFF7ED 0%, var(--c-paper) 100%);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.hero h1 { margin-bottom: var(--s-3); }
+.hero .lede { margin-bottom: var(--s-4); }
+
+.byline {
+  font-size: 14px;
+  color: var(--c-ink-mute);
+  letter-spacing: 0.02em;
+}
+
+/* ---- KPI cards (hero) ---- */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.kpi {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-left: 4px solid var(--c-dry);
+  border-radius: 4px;
+  padding: var(--s-3);
+}
+.kpi--water { border-left-color: var(--c-water); }
+.kpi--amber { border-left-color: var(--c-highlight); }
+
+.kpi-label {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-ink-mute);
+  margin-bottom: var(--s-1);
+}
+
+.kpi-value {
+  font-family: var(--f-display);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1;
+}
+
+.kpi-unit { font-size: 24px; color: var(--c-ink-mute); margin-left: 4px; }
+.kpi-sub { font-size: 14px; color: var(--c-ink-mute); margin-top: var(--s-1); }
+
+/* ---- Sections ---- */
+section.act {
+  padding: var(--s-6) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.act-header {
+  margin-bottom: var(--s-5);
+}
+
+/* Two-column intro that fills the row width: heading + first paragraph on the
+   left, supporting second paragraph on the right. Removes the wide blank
+   the TA flagged. */
+.act-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--s-5);
+  align-items: start;
+}
+.act-intro p { max-width: 60ch; }
+
+@media (max-width: 900px) {
+  .act-intro { grid-template-columns: 1fr; gap: var(--s-3); }
+}
+
+/* ---- Chart blocks ---- */
+.chart-block {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+  padding: var(--s-3);
+}
+
+/* Header row: title block on the left, insight callout on the right.
+   This eliminates the blank space next to the chart titles. */
+.chart-block .chart-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+  align-items: start;
+}
+
+.chart-block h3 {
+  margin-bottom: 6px;
+}
+
+.chart-block .chart-sub {
+  font-size: 14px;
+  color: var(--c-ink-mute);
+  margin-bottom: 0;
+}
+
+.chart-block .chart-insight {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--c-ink);
+  padding: var(--s-2);
+  background: #FFF7ED;
+  border-left: 3px solid var(--c-highlight);
+  border-radius: 2px;
+  margin: 0;
+}
+
+/* On narrow screens, stack the header rows vertically again. */
+@media (max-width: 720px) {
+  .chart-block .chart-header {
+    grid-template-columns: 1fr;
+    gap: var(--s-2);
+  }
+}
+
+.chart-host {
+  width: 100%;
+  min-height: 80px;     /* small placeholder while the spec loads; each chart sets its own real height */
+  overflow: visible;
+}
+
+/* For charts that don't naturally fill width (radial, facet small-multiples).
+   Cap the inner Vega-Embed width and centre it horizontally. Using margin:auto
+   instead of flex so facet wrapping (columns:N) keeps working. */
+.chart-host--centered .vega-embed {
+  max-width: 720px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Pin the inner SVG so tooltips do not reflow the chart container.
+   The "squeeze on mouseover" bug came from autosize re-fitting when
+   the tooltip wrapper changed the bounding box of .chart-host. */
+.chart-host .vega-embed,
+.chart-host .vega-embed > svg {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* Vega tooltip styling — keep it light, attached to <body> not the host */
+#vg-tooltip-element.vg-tooltip {
+  font-family: var(--f-body) !important;
+  font-size: 12px !important;
+  border: 1px solid var(--c-line) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+}
+
+/* ---- Bridge text (connects charts to next question) ---- */
+.bridge {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--c-ink-mute);
+  text-align: center;
+  max-width: 50ch;
+  margin: var(--s-5) auto;
+  line-height: 1.5;
+}
+
+.bridge::before { content: "↓ "; color: var(--c-dry); font-weight: 600; }
+
+/* ---- Footer / metadata card ---- */
+.meta-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: 6px;
+  padding: var(--s-4);
+  margin-top: var(--s-5);
+}
+
+.meta-card h3 {
+  margin-bottom: var(--s-3);
+  font-size: 18px;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-3);
+  font-size: 14px;
+}
+
+.meta-grid dt {
+  font-weight: 600;
+  color: var(--c-ink-mute);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.meta-grid dd { color: var(--c-ink); margin-bottom: var(--s-2); }
+.meta-grid a { color: var(--c-water); text-decoration: none; border-bottom: 1px solid var(--c-water-soft); }
+.meta-grid a:hover { border-bottom-color: var(--c-water); }
+
+footer.colophon {
+  padding: var(--s-5) 0;
+  background: #1C1917;
+  color: #E7E5E4;
+  font-size: 14px;
+}
+
+footer.colophon a { color: var(--c-water-soft); text-decoration: none; }
+footer.colophon a:hover { color: white; }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .col-6, .col-4, .col-8 { grid-column: span 12; }
+  .kpi-row { grid-template-columns: 1fr; }
+  .meta-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Vega-Embed reset (hide menu) ---- */
+.vega-embed .vega-actions { display: none !important; }
+.vega-embed summary { display: none !important; }

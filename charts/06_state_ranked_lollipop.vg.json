@@ -1,0 +1,209 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Lollipop chart ranking states by current storage percentage full. Replaces a standard bar with a dot-plus-stem idiom (custom combination of rule + point marks).",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "data": {
+    "url": "data/processed/state_current.json"
+  },
+  "transform": [
+    {
+      "calculate": "datum.current_percent_full < 64.1 ? 'Below national average' : 'Above national average'",
+      "as": "rank_group"
+    },
+    {
+      "calculate": "0",
+      "as": "zero"
+    }
+  ],
+  "width": "container",
+  "height": 320,
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "stroke": "#9CA3AF",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "datum": 64.1,
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": -8,
+        "fontSize": 11,
+        "font": "Inter",
+        "color": "#6B7280"
+      },
+      "encoding": {
+        "x": {
+          "datum": 64.1,
+          "type": "quantitative"
+        },
+        "y": {
+          "datum": "Northern Territory",
+          "type": "nominal"
+        },
+        "text": {
+          "value": "National average: 64.1 percent"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "strokeCap": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "zero",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "current_percent_full"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "current_percent_full",
+            "order": "descending"
+          },
+          "title": null
+        },
+        "color": {
+          "field": "rank_group",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Below national average",
+              "Above national average"
+            ],
+            "range": [
+              "#B45309",
+              "#0E7490"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 260,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "current_percent_full",
+          "type": "quantitative",
+          "title": "Storage percentage full",
+          "scale": {
+            "domain": [
+              0,
+              105
+            ]
+          }
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "current_percent_full",
+            "order": "descending"
+          }
+        },
+        "color": {
+          "field": "rank_group",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Below national average",
+              "Above national average"
+            ],
+            "range": [
+              "#B45309",
+              "#0E7490"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "labelFont": "Inter",
+            "labelFontSize": 12,
+            "symbolType": "circle",
+            "orient": "bottom"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "current_percent_full",
+            "title": "Storage percentage full",
+            "format": ".1f"
+          },
+          {
+            "field": "current_volume_ml",
+            "title": "Current volume (megalitres)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 14,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "font": "Inter",
+        "color": "#1C1917"
+      },
+      "encoding": {
+        "x": {
+          "field": "current_percent_full",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "current_percent_full",
+            "order": "descending"
+          }
+        },
+        "text": {
+          "field": "current_percent_full",
+          "format": ".1f"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Diverging dot strip plot: change in storage percentage full vs one year ago, by state. Replaces standard bar chart with a custom dot/stem idiom.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "data": {
+    "url": "data/processed/state_yoy_change.json"
+  },
+  "width": "container",
+  "height": 320,
+  "transform": [
+    {
+      "calculate": "datum.change_percent_points",
+      "as": "change"
+    },
+    {
+      "calculate": "0",
+      "as": "zero"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "stroke": "#E7E5E4",
+        "strokeWidth": 1,
+        "strokeDash": [
+          3,
+          3
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "zero",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "change_percent_points",
+            "order": "ascending"
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "strokeCap": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "zero",
+          "type": "quantitative",
+          "title": "Change in percentage points (year on year)"
+        },
+        "x2": {
+          "field": "change"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "change_percent_points",
+            "order": "ascending"
+          },
+          "title": null
+        },
+        "color": {
+          "field": "change",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              "#B45309",
+              "#FED7AA",
+              "#A5F3FC",
+              "#0E7490"
+            ],
+            "domain": [
+              -12,
+              0,
+              0,
+              8
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 220,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "change",
+          "type": "quantitative",
+          "title": "Change in percentage points (year on year)"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "change_percent_points",
+            "order": "ascending"
+          }
+        },
+        "color": {
+          "field": "change",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              "#B45309",
+              "#FED7AA",
+              "#A5F3FC",
+              "#0E7490"
+            ],
+            "domain": [
+              -12,
+              0,
+              0,
+              8
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "now_percent",
+            "title": "Storage today (percent full)",
+            "format": ".1f"
+          },
+          {
+            "field": "last_year_percent",
+            "title": "Storage one year ago (percent full)",
+            "format": ".1f"
+          },
+          {
+            "field": "change_percent_points",
+            "title": "Change (percentage points)",
+            "format": "+.1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 12,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "font": "Inter",
+        "color": "#1C1917"
+      },
+      "encoding": {
+        "x": {
+          "field": "change",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "change_percent_points",
+            "order": "ascending"
+          }
+        },
+        "text": {
+          "field": "change",
+          "format": "+.1f"
+        },
+        "color": {
+          "value": "#1C1917"
+        }
+      }
+    }
+  ]
+}

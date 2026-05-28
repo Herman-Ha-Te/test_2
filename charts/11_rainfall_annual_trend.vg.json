@@ -1,0 +1,318 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Annual rainfall in Australia 1900-2025 with rolling average and named drought period bands. Custom-built combination of coloured bar marks, a smoothing line and reference annotations.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "width": "container",
+  "height": 380,
+  "resolve": {
+    "scale": {
+      "x": "shared",
+      "y": "shared"
+    }
+  },
+  "layer": [
+    {
+      "description": "Drought period bands (rectangle)",
+      "data": {
+        "values": [
+          {
+            "start": 1997,
+            "end": 2010
+          },
+          {
+            "start": 2017,
+            "end": 2020
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "color": "#FED7AA",
+        "opacity": 0.45
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              1900,
+              2025
+            ],
+            "nice": false
+          }
+        },
+        "x2": {
+          "field": "end"
+        }
+      }
+    },
+    {
+      "description": "Drought period label (above the bands)",
+      "data": {
+        "values": [
+          {
+            "year": 2003,
+            "rainfall_mm": 770,
+            "label": "Millennium Drought"
+          },
+          {
+            "year": 2018,
+            "rainfall_mm": 770,
+            "label": "Big Dry"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "font": "Inter",
+        "color": "#92400E",
+        "align": "center"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              1900,
+              2025
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "rainfall_mm",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              800
+            ],
+            "nice": false
+          }
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "description": "Annual rainfall bars",
+      "data": {
+        "url": "data/processed/rainfall_annual.json"
+      },
+      "mark": {
+        "type": "bar",
+        "stroke": null
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": "Year",
+          "scale": {
+            "domain": [
+              1900,
+              2025
+            ],
+            "nice": false
+          },
+          "axis": {
+            "format": "d",
+            "grid": false,
+            "domain": false,
+            "tickCount": 8
+          }
+        },
+        "y": {
+          "field": "rainfall_mm",
+          "type": "quantitative",
+          "title": "Annual rainfall (millimetres)",
+          "scale": {
+            "domain": [
+              0,
+              800
+            ],
+            "nice": false
+          },
+          "axis": {
+            "grid": true,
+            "gridColor": "#F5F5F4",
+            "domain": false
+          }
+        },
+        "color": {
+          "field": "anomaly_mm",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              "#B45309",
+              "#FED7AA",
+              "#A5F3FC",
+              "#0E7490"
+            ],
+            "domain": [
+              -200,
+              -10,
+              10,
+              200
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "rainfall_mm",
+            "title": "Annual rainfall (millimetres)",
+            "format": ".1f"
+          },
+          {
+            "field": "anomaly_mm",
+            "title": "Difference from long-term average (millimetres)",
+            "format": "+.1f"
+          },
+          {
+            "field": "anomaly_percent",
+            "title": "Difference (percent)",
+            "format": "+.1f"
+          },
+          {
+            "field": "wetness",
+            "title": "Classification"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Long-term average reference line",
+      "data": {
+        "values": [
+          {
+            "avg": 460.5
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "stroke": "#1C1917",
+        "strokeDash": [
+          3,
+          3
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "avg",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              800
+            ],
+            "nice": false
+          }
+        }
+      }
+    },
+    {
+      "description": "Rolling nine-year average line",
+      "data": {
+        "url": "data/processed/rainfall_annual.json"
+      },
+      "mark": {
+        "type": "line",
+        "stroke": "#1C1917",
+        "strokeWidth": 2.5,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              1900,
+              2025
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "rolling_mean_mm",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              800
+            ],
+            "nice": false
+          }
+        }
+      }
+    },
+    {
+      "description": "Long-term average label",
+      "data": {
+        "values": [
+          {
+            "year": 1905,
+            "y": 475,
+            "label": "Long-term average: 460 millimetres"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "font": "Inter",
+        "color": "#1C1917",
+        "align": "left"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              1900,
+              2025
+            ],
+            "nice": false
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              800
+            ],
+            "nice": false
+          }
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

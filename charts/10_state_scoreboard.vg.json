@@ -1,0 +1,174 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Glyph-style scoreboard: small-multiples grid of per-state mini sparklines for the past year. The big number now sits inside the blue fill area of each panel for a denser, more professional layout.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "header": {
+      "labelFont": "Fraunces",
+      "labelFontSize": 14,
+      "labelFontWeight": 600,
+      "labelColor": "#1C1917"
+    }
+  },
+  "data": {
+    "url": "data/processed/state_history.json"
+  },
+  "columns": 4,
+  "spacing": {"row": 32, "column": 24},
+  "facet": {
+    "field": "state_code",
+    "type": "nominal",
+    "sort": {
+      "op": "min",
+      "field": "percent_full",
+      "order": "ascending"
+    },
+    "header": {
+      "title": null,
+      "labelPadding": 4,
+      "labelFontSize": 13,
+      "labelFontWeight": 700
+    }
+  },
+  "spec": {
+    "width": 250,
+    "height": 160,
+    "layer": [
+      {
+        "mark": {
+          "type": "area",
+          "interpolate": "monotone",
+          "opacity": 0.28,
+          "color": "#0E7490"
+        },
+        "encoding": {
+          "x": {
+            "field": "day_offset",
+            "type": "quantitative",
+            "axis": null,
+            "scale": {"domain": [-380, 30]}
+          },
+          "y": {
+            "field": "percent_full",
+            "type": "quantitative",
+            "axis": null,
+            "scale": {"domain": [0, 100]}
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "line",
+          "interpolate": "monotone",
+          "color": "#0E7490",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "day_offset",
+            "type": "quantitative",
+            "axis": null,
+            "scale": {"domain": [-380, 30]}
+          },
+          "y": {
+            "field": "percent_full",
+            "type": "quantitative",
+            "axis": null,
+            "scale": {"domain": [0, 100]}
+          },
+          "tooltip": [
+            {"field": "state", "title": "State or territory"},
+            {"field": "period_label", "title": "Period"},
+            {"field": "percent_full", "title": "Storage percentage full", "format": ".1f"}
+          ]
+        }
+      },
+      {
+        "transform": [{"filter": "datum.day_offset == 0"}],
+        "mark": {
+          "type": "point",
+          "filled": true,
+          "color": "#B45309",
+          "size": 110,
+          "stroke": "#FFFFFF",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "day_offset",
+            "type": "quantitative",
+            "scale": {"domain": [-380, 30]}
+          },
+          "y": {
+            "field": "percent_full",
+            "type": "quantitative",
+            "scale": {"domain": [0, 100]}
+          }
+        }
+      },
+      {
+        "transform": [
+          {"filter": "datum.day_offset == 0"},
+          {"calculate": "datum.percent_full / 2", "as": "mid_y"}
+        ],
+        "mark": {
+          "type": "text",
+          "align": "center",
+          "baseline": "middle",
+          "fontSize": 30,
+          "fontWeight": 700,
+          "font": "Fraunces",
+          "color": "#1C1917"
+        },
+        "encoding": {
+          "x": {
+            "datum": -175,
+            "type": "quantitative",
+            "scale": {"domain": [-380, 30]}
+          },
+          "y": {
+            "field": "mid_y",
+            "type": "quantitative",
+            "scale": {"domain": [0, 100]}
+          },
+          "text": {
+            "field": "percent_full",
+            "format": ".0f"
+          }
+        }
+      },
+      {
+        "transform": [
+          {"filter": "datum.day_offset == 0"},
+          {"calculate": "datum.percent_full / 2 - 18", "as": "label_y"}
+        ],
+        "mark": {
+          "type": "text",
+          "align": "center",
+          "baseline": "middle",
+          "fontSize": 10,
+          "fontWeight": 600,
+          "font": "Inter",
+          "color": "#57534E"
+        },
+        "encoding": {
+          "x": {
+            "datum": -175,
+            "type": "quantitative",
+            "scale": {"domain": [-380, 30]}
+          },
+          "y": {
+            "field": "label_y",
+            "type": "quantitative",
+            "scale": {"domain": [0, 100]}
+          },
+          "text": {"value": "percent full"}
+        }
+      }
+    ]
+  }
+}

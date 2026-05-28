@@ -1,0 +1,58 @@
+[
+  {
+    "state": "Western Australia",
+    "state_code": "WA",
+    "capacity_gl": 11473.272,
+    "volume_gl": 10836.237,
+    "percent_full": 94.4
+  },
+  {
+    "state": "South Australia",
+    "state_code": "SA",
+    "capacity_gl": 2252.391,
+    "volume_gl": 2005.42,
+    "percent_full": 89.0
+  },
+  {
+    "state": "Queensland",
+    "state_code": "QLD",
+    "capacity_gl": 10398.021,
+    "volume_gl": 8224.927,
+    "percent_full": 79.1
+  },
+  {
+    "state": "Victoria",
+    "state_code": "VIC",
+    "capacity_gl": 12570.468,
+    "volume_gl": 6084.498,
+    "percent_full": 48.4
+  },
+  {
+    "state": "New South Wales",
+    "state_code": "NSW",
+    "capacity_gl": 21161.95,
+    "volume_gl": 10007.069,
+    "percent_full": 47.3
+  },
+  {
+    "state": "Australian Capital Territory",
+    "state_code": "ACT",
+    "capacity_gl": 158.43,
+    "volume_gl": 127.094,
+    "percent_full": 80.2
+  },
+  {
+    "state": "Tasmania",
+    "state_code": "TAS",
+    "capacity_gl": 22220.231,
+    "volume_gl": 14070.622,
+    "percent_full": 63.3
+  },
+  {
+    "state": "Northern Territory",
+    "state_code": "NT",
+    "capacity_gl": 289.317,
+    "volume_gl": 283.403,
+    "percent_full": 98.0
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "state": "Tasmania",
+    "state_code": "TAS",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 63.3
+  },
+  {
+    "state": "Tasmania",
+    "state_code": "TAS",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 63.3
+  },
+  {
+    "state": "Tasmania",
+    "state_code": "TAS",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 63.9
+  },
+  {
+    "state": "Tasmania",
+    "state_code": "TAS",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 64.2
+  },
+  {
+    "state": "Tasmania",
+    "state_code": "TAS",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 56.5
+  },
+  {
+    "state": "Northern Territory",
+    "state_code": "NT",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 98.0
+  },
+  {
+    "state": "Northern Territory",
+    "state_code": "NT",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 98.0
+  },
+  {
+    "state": "Northern Territory",
+    "state_code": "NT",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 98.6
+  },
+  {
+    "state": "Northern Territory",
+    "state_code": "NT",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 100.0
+  },
+  {
+    "state": "Northern Territory",
+    "state_code": "NT",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 96.1
+  },
+  {
+    "state": "South Australia",
+    "state_code": "SA",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 89.0
+  },
+  {
+    "state": "South Australia",
+    "state_code": "SA",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 89.1
+  },
+  {
+    "state": "South Australia",
+    "state_code": "SA",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 89.4
+  },
+  {
+    "state": "South Australia",
+    "state_code": "SA",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 91.4
+  },
+  {
+    "state": "South Australia",
+    "state_code": "SA",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 87.9
+  },
+  {
+    "state": "Western Australia",
+    "state_code": "WA",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 94.4
+  },
+  {
+    "state": "Western Australia",
+    "state_code": "WA",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 94.4
+  },
+  {
+    "state": "Western Australia",
+    "state_code": "WA",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 94.5
+  },
+  {
+    "state": "Western Australia",
+    "state_code": "WA",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 94.5
+  },
+  {
+    "state": "Western Australia",
+    "state_code": "WA",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 94.0
+  },
+  {
+    "state": "Victoria",
+    "state_code": "VIC",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 48.4
+  },
+  {
+    "state": "Victoria",
+    "state_code": "VIC",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 48.4
+  },
+  {
+    "state": "Victoria",
+    "state_code": "VIC",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 48.3
+  },
+  {
+    "state": "Victoria",
+    "state_code": "VIC",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 49.6
+  },
+  {
+    "state": "Victoria",
+    "state_code": "VIC",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 58.4
+  },
+  {
+    "state": "New South Wales",
+    "state_code": "NSW",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 47.3
+  },
+  {
+    "state": "New South Wales",
+    "state_code": "NSW",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 47.3
+  },
+  {
+    "state": "New South Wales",
+    "state_code": "NSW",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 47.4
+  },
+  {
+    "state": "New South Wales",
+    "state_code": "NSW",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 48.5
+  },
+  {
+    "state": "New South Wales",
+    "state_code": "NSW",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 51.8
+  },
+  {
+    "state": "Australian Capital Territory",
+    "state_code": "ACT",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 80.2
+  },
+  {
+    "state": "Australian Capital Territory",
+    "state_code": "ACT",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 80.2
+  },
+  {
+    "state": "Australian Capital Territory",
+    "state_code": "ACT",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 80.5
+  },
+  {
+    "state": "Australian Capital Territory",
+    "state_code": "ACT",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 81.8
+  },
+  {
+    "state": "Australian Capital Territory",
+    "state_code": "ACT",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 82.8
+  },
+  {
+    "state": "Queensland",
+    "state_code": "QLD",
+    "period_label": "Today (2026-05-16)",
+    "day_offset": 0,
+    "percent_full": 79.1
+  },
+  {
+    "state": "Queensland",
+    "state_code": "QLD",
+    "period_label": "Yesterday",
+    "day_offset": -1,
+    "percent_full": 79.1
+  },
+  {
+    "state": "Queensland",
+    "state_code": "QLD",
+    "period_label": "Last week",
+    "day_offset": -7,
+    "percent_full": 79.2
+  },
+  {
+    "state": "Queensland",
+    "state_code": "QLD",
+    "period_label": "Last month",
+    "day_offset": -30,
+    "percent_full": 80.1
+  },
+  {
+    "state": "Queensland",
+    "state_code": "QLD",
+    "period_label": "Last year",
+    "day_offset": -365,
+    "percent_full": 76.8
+  }
+]

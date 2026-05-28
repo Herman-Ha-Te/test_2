@@ -1,0 +1,136 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Paired-bar idiom showing each state's accessible capacity vs current volume. Same axis baseline lets readers compare the empty space (drought risk) at a glance.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter",
+    "axis": {
+      "labelFont": "Inter",
+      "titleFont": "Inter"
+    }
+  },
+  "data": {
+    "url": "data/processed/state_current.json"
+  },
+  "transform": [
+    {
+      "calculate": "datum.accessible_capacity_ml / 1000",
+      "as": "capacity_gl"
+    },
+    {
+      "calculate": "datum.current_volume_ml / 1000",
+      "as": "volume_gl"
+    },
+    {
+      "calculate": "(datum.accessible_capacity_ml - datum.current_volume_ml) / 1000",
+      "as": "gap_gl"
+    }
+  ],
+  "width": "container",
+  "height": 320,
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#FED7AA",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "capacity_gl",
+          "type": "quantitative",
+          "title": "Volume (gigalitres)"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "capacity_gl",
+            "order": "descending"
+          },
+          "title": null
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "capacity_gl",
+            "title": "Total accessible capacity (gigalitres)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#0E7490",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "volume_gl",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "capacity_gl",
+            "order": "descending"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "volume_gl",
+            "title": "Current volume (gigalitres)",
+            "format": ",.0f"
+          },
+          {
+            "field": "current_percent_full",
+            "title": "Storage percentage full",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "font": "Inter",
+        "color": "#1C1917"
+      },
+      "encoding": {
+        "x": {
+          "field": "capacity_gl",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": {
+            "field": "capacity_gl",
+            "order": "descending"
+          }
+        },
+        "text": {
+          "field": "current_percent_full",
+          "format": ".1f"
+        }
+      }
+    }
+  ]
+}

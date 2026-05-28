@@ -1,0 +1,188 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Slope chart: each state's storage percentage full one year ago vs today. Custom-built combination of point marks and connecting lines.",
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "background": "#FFFFFF",
+    "font": "Inter"
+  },
+  "data": {
+    "url": "data/processed/state_yoy_change.json"
+  },
+  "transform": [
+    {
+      "fold": [
+        "last_year_percent",
+        "now_percent"
+      ],
+      "as": [
+        "snapshot",
+        "percent_full"
+      ]
+    },
+    {
+      "calculate": "datum.snapshot == 'last_year_percent' ? 'May 2025' : 'May 2026'",
+      "as": "snapshot_label"
+    },
+    {
+      "calculate": "datum.snapshot == 'last_year_percent' ? 0 : 1",
+      "as": "snapshot_order"
+    }
+  ],
+  "width": "container",
+  "height": 360,
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "strokeCap": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "snapshot_label",
+          "type": "ordinal",
+          "sort": {
+            "field": "snapshot_order"
+          },
+          "axis": {
+            "labelFontSize": 13,
+            "labelFontWeight": 600,
+            "title": null,
+            "labelPadding": 8,
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "y": {
+          "field": "percent_full",
+          "type": "quantitative",
+          "title": "Storage percentage full",
+          "scale": {
+            "domain": [
+              40,
+              100
+            ]
+          },
+          "axis": {
+            "grid": true,
+            "gridColor": "#F5F5F4",
+            "domain": false
+          }
+        },
+        "detail": {
+          "field": "state"
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "falling",
+              "rising"
+            ],
+            "range": [
+              "#B45309",
+              "#0E7490"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "labelFont": "Inter",
+            "labelFontSize": 12,
+            "symbolType": "stroke",
+            "orient": "top-right"
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 140,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "snapshot_label",
+          "type": "ordinal",
+          "sort": {
+            "field": "snapshot_order"
+          }
+        },
+        "y": {
+          "field": "percent_full",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "falling",
+              "rising"
+            ],
+            "range": [
+              "#B45309",
+              "#0E7490"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State or territory"
+          },
+          {
+            "field": "snapshot_label",
+            "title": "Snapshot"
+          },
+          {
+            "field": "percent_full",
+            "title": "Storage percentage full",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.snapshot == 'now_percent'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "font": "Inter"
+      },
+      "encoding": {
+        "x": {
+          "field": "snapshot_label",
+          "type": "ordinal",
+          "sort": {
+            "field": "snapshot_order"
+          }
+        },
+        "y": {
+          "field": "percent_full",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "state_code"
+        },
+        "color": {
+          "value": "#1C1917"
+        }
+      }
+    }
+  ]
+}
